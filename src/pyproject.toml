@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phenolitreview"
+version = "2026.02.25"
+description = "PhenolitReview is a tool for analyzing phenomic literature and classifying whether it does or does not contain computable phenotype metadata."
+authors = [
+    { name = "Junghoon Chae" },
+    { name = "David Heise" },
+    { name = "Tiffany Potok" }
+]
+license = "BSD-3-Clause"
+license-files = ["LICEN[CS]E"]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "tornado",
+    "numpy",
+    "transformers",
+    "pandas",
+    "requests",
+    "torch==2.6.*"
+]
+[project.optional-dependencies]
+training =[
+    "seaborn",
+    "datasets",
+    "scikit-learn",
+    "transformers[torch]",
+    "accelerate>=1.1.0"
+]
+
+[project.scripts]
+phenolitreview = "phenolitreview.api:main"
+phenolitreview_trainer = "phenolitreview.train:main"
